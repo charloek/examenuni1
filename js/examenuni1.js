@@ -66,6 +66,11 @@ function validarLogin(){
         limpiarCampos();
         mandarExito('Usuario encontrado', 3000);
         mostrarUsuario(usuarioEncontrado);
+        
+        //cargar compras del usuario
+        if(typeof cargarComprasUsuario === 'function'){
+            cargarComprasUsuario(usuarioEncontrado.id);
+        }
     })
     .catch(() => {
         limpiarCampos();
