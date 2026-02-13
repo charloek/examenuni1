@@ -26,6 +26,16 @@ function limpiarContenedorCompras(){
     contenedorCompras.innerHTML = '';
 }
 
+//funcion para restaurar mensaje inicial
+function restaurarMensajeInicial(){
+    limpiarContenedorCompras();
+    const h1 = document.createElement('h1');
+    h1.textContent = 'Inicia sesión para ver tus compras';
+    h1.style.color = 'blue';
+    h1.style.fontSize = 'large';
+    contenedorCompras.appendChild(h1);
+}
+
 //funcion para crear un div de carrito con createElement
 function crearDivCarrito(carrito){
     //crear div principal
@@ -35,9 +45,11 @@ function crearDivCarrito(carrito){
     divCarrito.style.backgroundColor = '#f0f0f0';
     divCarrito.style.borderRadius = '5px';
     divCarrito.style.textAlign = 'left';
+    divCarrito.style.color = 'black';
     
     //crear label
     const labelCarrito = document.createElement('label');
+    labelCarrito.style.color = 'black';
     
     //crear texto del carrito ID
     const textoCarritoId = document.createTextNode(`Carrito ID: ${carrito.id}`);
@@ -52,6 +64,7 @@ function crearDivCarrito(carrito){
     
     //crear lista de productos
     const ul = document.createElement('ul');
+    ul.style.color = 'black';
     
     //iterar productos del carrito
     carrito.products.forEach(producto => {
@@ -75,7 +88,7 @@ function mostrarCarritos(carritos){
     if(carritos.length === 0){
         const mensajeVacio = document.createElement('p');
         mensajeVacio.textContent = 'No hay compras registradas para este usuario';
-        mensajeVacio.style.color = 'white';
+        mensajeVacio.style.color = 'black';
         contenedorCompras.appendChild(mensajeVacio);
         return;
     }

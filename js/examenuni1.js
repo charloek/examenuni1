@@ -42,7 +42,13 @@ function validarLogin(){
     let password = inputPassword.value;
 
     if(!username || !password){
+        limpiarCampos();
         mandarError('Usuario o contraseña incorrectos', 5000);
+        
+        //restaurar mensaje inicial en contenedor de compras
+        if(typeof restaurarMensajeInicial === 'function'){
+            restaurarMensajeInicial();
+        }
         return;
     }
 
@@ -75,6 +81,11 @@ function validarLogin(){
     .catch(() => {
         limpiarCampos();
         mandarError('Usuario o contraseña incorrectos', 5000);
+        
+        //restaurar mensaje inicial en contenedor de compras
+        if(typeof restaurarMensajeInicial === 'function'){
+            restaurarMensajeInicial();
+        }
     });
 }
 
